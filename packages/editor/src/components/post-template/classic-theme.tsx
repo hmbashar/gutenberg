@@ -51,6 +51,13 @@ function PostTemplateToggle( {
 					templateId
 				) as Updatable< WpTemplate > | false )
 			: undefined;
+		if (
+			templateSlug &&
+			availableTemplates?.[ templateSlug ] &&
+			( ! template || template.slug !== templateSlug )
+		) {
+			return availableTemplates[ templateSlug ];
+		}
 		return (
 			( template
 				? decodeEntities( template.title ?? '' ) || template.slug
